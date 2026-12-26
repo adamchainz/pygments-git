@@ -85,7 +85,7 @@ def golden_file(request):
                 }
                 """
             ),
-            formatter.get_style_defs(".highlight"),
+            formatter.get_style_defs(".highlight"),  # type: ignore[no-untyped-call]
             dedent(
                 """\
                 .highlight .pm { /* Punctuation.Marker */

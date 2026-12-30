@@ -348,6 +348,27 @@ hint: preference for all repositories. You can also pass --rebase, --no-rebase,
 hint: or --ff-only on the command line to override the configured default per
 hint: invocation.
 fatal: Need to specify how to reconcile divergent branches.
+
+$ git comit -m &quot;Some awesome work&quot;
+WARNING: You called a Git command named &#x27;comit&#x27;, which does not exist.
+Continuing under the assumption that you meant &#x27;commit&#x27;.
+[main 25112f085] Some awesome work
+
+$ git rev-parse &#x27;main@{1 year ago}&#x27;
+warning: log for &#x27;main&#x27; only goes back to Thu, 8 Dec 2022 13:41:33 +0000
+ca0d22d67c766c0dfb8f70b5176ec3880dd9fc13
+
+$ git push
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 205 bytes | 205.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+remote: error: refusing to update checked out branch: refs/heads/main
+remote: error: By default, updating the current branch in a non-bare repository
+remote: is denied, because it will make the index and work tree inconsistent
+remote: warning: check your remote configuration
+remote: hint: run git status
+remote:
 </pre>
 </code>
 <div class="highlight"><pre><span></span><span class="gp">$ </span>git<span class="w"> </span>reflog
@@ -410,6 +431,27 @@ fatal: Need to specify how to reconcile divergent branches.
 <span class="c1">hint: or --ff-only on the command line to override the configured default per</span>
 <span class="c1">hint: invocation.</span>
 <span class="gr">fatal: Need to specify how to reconcile divergent branches.</span>
+
+<span class="gp">$ </span>git<span class="w"> </span>comit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Some awesome work"</span>
+<span class="gr">WARNING: You called a Git command named 'comit', which does not exist.</span>
+<span class="go">Continuing under the assumption that you meant 'commit'.</span>
+<span class="nl">[main </span><span class="mh">25112f085</span><span class="nl">]</span><span class="go"> Some awesome work</span>
+
+<span class="gp">$ </span>git<span class="w"> </span>rev-parse<span class="w"> </span><span class="s1">'main@{1 year ago}'</span>
+<span class="gr">warning: log for 'main' only goes back to Thu, 8 Dec 2022 13:41:33 +0000</span>
+<span class="mh">ca0d22d67c766c0dfb8f70b5176ec3880dd9fc13</span>
+
+<span class="gp">$ </span>git<span class="w"> </span>push
+<span class="go">Enumerating objects: 1, done.</span>
+<span class="go">Counting objects: 100% (1/1), done.</span>
+<span class="go">Writing objects: 100% (1/1), 205 bytes | 205.00 KiB/s, done.</span>
+<span class="go">Total 1 (delta 0), reused 0 (delta 0), pack-reused 0</span>
+<span class="gp">remote: </span><span class="gr">error: refusing to update checked out branch: refs/heads/main</span>
+<span class="gp">remote: </span><span class="gr">error: By default, updating the current branch in a non-bare repository</span>
+<span class="gp">remote: </span><span class="go">is denied, because it will make the index and work tree inconsistent</span>
+<span class="gp">remote: </span><span class="gr">warning: check your remote configuration</span>
+<span class="gp">remote: </span><span class="c1">hint: run git status</span>
+<span class="gp">remote:</span>
 </pre></div>
 </div>
 <h2 id=test_git_ignore>

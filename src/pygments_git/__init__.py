@@ -283,7 +283,7 @@ class GitBashSessionLexer(RegexLexer):
             ),
             # git commit
             (
-                r"^(\[main )([0-9a-f]{7})(\])(.*)$",
+                r"^(\[main )([0-9a-f]{7,})(\])(.*)$",
                 bygroups(  # type: ignore [no-untyped-call]
                     Name.Label,
                     Number.Hex,
@@ -291,9 +291,12 @@ class GitBashSessionLexer(RegexLexer):
                     Generic.Output,
                 ),
             ),
-            # hints and errors
+            # remote output
+            (r"^remote:$", Generic.Prompt),
+            (r"^remote: ", Generic.Prompt, "remote"),
+            # hints, warnings, and errors
             (r"^hint:.*$", Comment.Single),
-            (r"^(error|fatal):.*$", Generic.Error),
+            (r"^(error|fatal|warning|WARNING):.*$", Generic.Error),
             # Any SHA to be highlighted as such
             (r"\b([0-9a-f]{40}|[0-9a-f]{7})\b", Number.Hex),
             # Diff lines
@@ -321,6 +324,11 @@ class GitBashSessionLexer(RegexLexer):
         ],
         "command": [
             (r".*$", using(BashLexer), "#pop"),  # type: ignore [no-untyped-call]
+        ],
+        "remote": [
+            (r"hint:.*$", Comment.Single, "#pop"),
+            (r"(error|fatal|warning|WARNING):.*$", Generic.Error, "#pop"),
+            (r".*$", Generic.Output, "#pop"),
         ],
         "diff": [
             (

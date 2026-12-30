@@ -5,6 +5,8 @@ Changelog
 Unreleased
 ----------
 
+* Support ``warning:``, ``WARNING:``, and ``remote:`` lines in ``git-console``.
+
 * Drop Python 3.10 support.
 
 * Support Python 3.15.

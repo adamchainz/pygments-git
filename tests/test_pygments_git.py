@@ -292,6 +292,27 @@ def test_git_console(golden_file):
         hint: or --ff-only on the command line to override the configured default per
         hint: invocation.
         fatal: Need to specify how to reconcile divergent branches.
+
+        $ git comit -m "Some awesome work"
+        WARNING: You called a Git command named 'comit', which does not exist.
+        Continuing under the assumption that you meant 'commit'.
+        [main 25112f085] Some awesome work
+
+        $ git rev-parse 'main@{1 year ago}'
+        warning: log for 'main' only goes back to Thu, 8 Dec 2022 13:41:33 +0000
+        ca0d22d67c766c0dfb8f70b5176ec3880dd9fc13
+
+        $ git push
+        Enumerating objects: 1, done.
+        Counting objects: 100% (1/1), done.
+        Writing objects: 100% (1/1), 205 bytes | 205.00 KiB/s, done.
+        Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+        remote: error: refusing to update checked out branch: refs/heads/main
+        remote: error: By default, updating the current branch in a non-bare repository
+        remote: is denied, because it will make the index and work tree inconsistent
+        remote: warning: check your remote configuration
+        remote: hint: run git status
+        remote:
         """,
     )
 
